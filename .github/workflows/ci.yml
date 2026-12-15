@@ -92,8 +92,9 @@ jobs:
     strategy:
       matrix:
         include:
-          - arch: arm64
-            target: aarch64-apple-darwin
+          # arm64 is left out for now: GitHub often has no macOS arm64 runner free ("job was not acquired").
+          # - arch: arm64
+          #   target: aarch64-apple-darwin
           - arch: x64
             target: x86_64-apple-darwin
     runs-on: macos-latest
