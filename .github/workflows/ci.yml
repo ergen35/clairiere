@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   linux:
     runs-on: ubuntu-24.04
@@ -81,9 +85,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: clairiere-windows-installer
-          path: |
-            release/*.exe
-            shots/windows.png
+          path: release/*.exe
           if-no-files-found: error
 
   macos:
@@ -134,7 +136,36 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: clairiere-macos-${{ matrix.arch }}
-          path: |
-            release/*.dmg
-            shots/macos.png
+          path: release/*.dmg
           if-no-files-found: error
+
+  # Publishes the installers of every push on main as a downloadable GitHub release.
+  release:
+    needs: [linux, windows, macos]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: clairiere-*
+          merge-multiple: true
+          path: dist-release
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v${VERSION}-build${RUN_NUMBER}"
+          ls -l dist-release
+          gh release create "$TAG" dist-release/* \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --generate-notes \
+            --title "Clairière ${VERSION} (build ${RUN_NUMBER})"
