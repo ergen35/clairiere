@@ -1,15 +1,41 @@
 # Clairière
 
-Logiciel de bureau pour **Linux, Windows et macOS** : analyse les disques à toute vitesse, montre ce qui prend de la place sur une carte des dossiers, et libère de l'espace (suppression protégée, nettoyage des caches en un clic).
+**Voyez ce qui remplit vos disques, et libérez la place en quelques clics.**
+Clairière analyse vos disques à toute vitesse, dessine une carte de vos dossiers selon leur poids et nettoie les caches qui grossissent en silence. Gratuit, pour Linux, Windows et macOS, en sept langues.
 
-Disponible en anglais (par défaut), français, espagnol, allemand, chinois, coréen et russe. La langue est demandée au tout premier démarrage (ou si le réglage manque) et se change à tout moment depuis la barre latérale.
+## Télécharger
 
-## Auteur
+Chaque envoi sur `main` publie automatiquement de nouveaux installateurs. Les liens ci-dessous mènent toujours à la **dernière version** ; les fichiers sont dans la section *Assets* de la page.
 
-Développé par **Serge Eric Hotegni** ([github.com/ergen35](https://github.com/ergen35)).
-Projet : [github.com/ergen35/clairiere](https://github.com/ergen35/clairiere).
+| Système | Installateur | Télécharger |
+|---|---|---|
+| 🐧 **Linux** (Debian, Ubuntu et dérivés) | `clairiere_<version>_amd64.deb` | [Dernière version](https://github.com/ergen35/clairiere/releases/latest) |
+| 🪟 **Windows** (64 bits) | `Clairiere-<version>-Windows-x64-Setup.exe` | [Dernière version](https://github.com/ergen35/clairiere/releases/latest) |
+| 🍎 **macOS** (Intel ; fonctionne aussi sur Apple Silicon) | `Clairiere-<version>-macOS-x64.dmg` | [Dernière version](https://github.com/ergen35/clairiere/releases/latest) |
 
-## Construire
+Toutes les versions : [page des releases](https://github.com/ergen35/clairiere/releases).
+
+### Installer
+
+- **Linux** : `sudo apt install ./clairiere_<version>_amd64.deb`, puis ouvrez Clairière depuis le menu des applications.
+- **Windows** : lancez le `.exe`. Les installateurs ne sont pas encore signés : si SmartScreen affiche « Windows a protégé votre ordinateur », choisissez *Informations complémentaires* puis *Exécuter quand même*.
+- **macOS** : ouvrez le `.dmg` et glissez Clairière dans *Applications*. Au premier lancement, faites un clic droit → *Ouvrir*, ou allez dans *Réglages Système → Confidentialité et sécurité → Ouvrir quand même*. Pour tout compter, autorisez Clairière dans *Accès complet au disque* (l'application propose le lien quand des dossiers lui sont fermés).
+
+## Ce que fait Clairière
+
+- **Analyse rapide** : un moteur écrit en Rust parcourt les disques et les dossiers en parallèle.
+- **Carte des dossiers** : rectangles ou anneaux, pour repérer d'un coup d'œil ce qui pèse.
+- **Gros fichiers** et **dossiers de projets recréables** (dépendances, builds) faciles à retrouver.
+- **Suppression protégée** : vers la corbeille ou définitive, avec des règles qui refusent les dossiers critiques de chaque système.
+- **Nettoyage des caches en un clic**, avec les tailles récupérables affichées avant d'agir :
+  - tous systèmes : corbeille, navigateurs, outils de développement (npm, pip, Go, Playwright, modèles Hugging Face et PyTorch…), Docker ;
+  - Linux : miniatures, paquets téléchargés, journaux, versions Snap et composants Flatpak inutilisés ;
+  - Windows : fichiers temporaires, cache Internet, rapports de plantage ;
+  - macOS : journaux, données Xcode, simulateurs, Homebrew.
+- **Emplacements personnels** à ajouter, et **nettoyage à l'ouverture** si vous le souhaitez.
+- **Sept langues** : anglais (par défaut), français, espagnol, allemand, chinois, coréen, russe. La langue est demandée au premier démarrage et se change à tout moment depuis la barre latérale.
+
+## Construire soi-même
 
 Il faut Node.js et Rust, plus `dpkg-deb` pour le paquet Linux.
 
@@ -22,14 +48,7 @@ npm run package:mac  # macOS : image .dmg dans release/ (à lancer sur un Mac)
 ./clairiere          # Linux et macOS : lance l'application depuis le projet
 ```
 
-Sans machine Windows ni Mac, GitHub s'en charge : à chaque envoi, l'intégration continue fabrique le `.deb`, l'installateur Windows et les deux `.dmg` (Mac Apple Silicon et Mac Intel), à télécharger depuis l'onglet *Actions*.
-
-### Installateurs non signés
-
-Les installateurs Windows et macOS ne sont pas encore signés avec un certificat :
-
-- **Windows** : SmartScreen affiche « Windows a protégé votre ordinateur » → *Informations complémentaires* → *Exécuter quand même*.
-- **macOS** : au premier lancement, ouvrez l'app par clic droit → *Ouvrir*, ou *Réglages Système → Confidentialité et sécurité → Ouvrir quand même*. Pour tout compter, autorisez Clairière dans *Accès complet au disque* (l'app propose le lien quand des dossiers lui sont fermés).
+L'intégration continue fabrique les installateurs à chaque envoi sur GitHub et publie une release à chaque envoi sur `main`.
 
 ## Vérifier
 
@@ -46,4 +65,7 @@ Les installateurs Windows et macOS ne sont pas encore signés avec un certificat
 
 Pour ajouter ou corriger une langue : `shared/locales/en.ts` est la référence, chaque autre fichier doit donner les mêmes phrases (la compilation échoue sinon).
 
-Voir [CHANGELOG.md](CHANGELOG.md) pour l'historique des versions.
+## Auteur
+
+Développé par **Serge Eric Hotegni** ([github.com/ergen35](https://github.com/ergen35)).
+Historique des versions : [CHANGELOG.md](CHANGELOG.md).

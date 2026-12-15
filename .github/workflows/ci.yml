@@ -167,6 +167,6 @@ jobs:
           ls -l dist-release
           gh release create "$TAG" dist-release/* \
             --target "$GITHUB_SHA" \
-            --prerelease \
+            --latest \
             --generate-notes \
             --title "Clairière ${VERSION} (build ${RUN_NUMBER})"
