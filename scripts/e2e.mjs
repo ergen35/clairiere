@@ -256,8 +256,11 @@ async function main() {
   await page.screenshot({ path: join(shots, 'clean.png') });
   const labels = await page.$$eval('.targets li strong', (els) => els.map((e) => e.textContent));
   check('known caches found', ['Miniatures', 'npm', 'pip', 'Corbeille'].every((l) => labels.includes(l)), labels.join(', '));
-  const unknownSizes = async () => page.$$eval('.targets:not(.projects) li', (els) =>
-    els.filter((e) => e.querySelector('.target-size .num')?.textContent === 'Inconnu').map((e) => e.querySelector('strong').textContent));
+  // The system gives no size for old Snap revisions: where `snap` really exists (GitHub runners), it stays unknown.
+  const unmeasurable = ['Anciennes versions Snap'];
+  const unknownSizes = async () => page.$$eval('.targets:not(.projects) li', (els, skip) =>
+    els.filter((e) => e.querySelector('.target-size .num')?.textContent === 'Inconnu')
+      .map((e) => e.querySelector('strong').textContent).filter((l) => !skip.includes(l)), unmeasurable);
   const unknownFirst = await unknownSizes();
   check('every size is measured', unknownFirst.length === 0, unknownFirst.join(', '));
   const dockerRow = await page.locator('.targets li', { hasText: 'Docker' }).textContent();
