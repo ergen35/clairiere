@@ -5,21 +5,29 @@ Clairière analyse vos disques à toute vitesse, dessine une carte de vos dossie
 
 ## Télécharger
 
-Chaque envoi sur `main` publie automatiquement de nouveaux installateurs. Les liens ci-dessous mènent toujours à la **dernière version** ; les fichiers sont dans la section *Assets* de la page.
+Chaque envoi sur `main` publie automatiquement de nouveaux installateurs. Les boutons ci-dessous téléchargent toujours la **dernière version**, en un clic.
 
-| Système | Installateur | Télécharger |
+| Système | Télécharger | Fichier |
 |---|---|---|
-| 🐧 **Linux** (Debian, Ubuntu et dérivés) | `clairiere_<version>_amd64.deb` | [Dernière version](https://github.com/ergen35/clairiere/releases/latest) |
-| 🪟 **Windows** (64 bits) | `Clairiere-<version>-Windows-x64-Setup.exe` | [Dernière version](https://github.com/ergen35/clairiere/releases/latest) |
-| 🍎 **macOS** (Intel ; fonctionne aussi sur Apple Silicon) | `Clairiere-<version>-macOS-x64.dmg` | [Dernière version](https://github.com/ergen35/clairiere/releases/latest) |
+| 🐧 **Linux** (Debian, Ubuntu et dérivés) | [**Télécharger le .deb**](https://github.com/ergen35/clairiere/releases/latest/download/Clairiere-Linux-x64.deb) | `Clairiere-Linux-x64.deb` |
+| 🪟 **Windows** (64 bits) | [**Télécharger l'installateur**](https://github.com/ergen35/clairiere/releases/latest/download/Clairiere-Windows-x64-Setup.exe) | `Clairiere-Windows-x64-Setup.exe` |
+| 🍎 **macOS** (Intel ; fonctionne aussi sur Apple Silicon) | [**Télécharger le .dmg**](https://github.com/ergen35/clairiere/releases/latest/download/Clairiere-macOS-x64.dmg) | `Clairiere-macOS-x64.dmg` |
 
-Toutes les versions : [page des releases](https://github.com/ergen35/clairiere/releases).
+Numéro de version, notes et anciennes versions : [page des releases](https://github.com/ergen35/clairiere/releases).
 
 ### Installer
 
-- **Linux** : `sudo apt install ./clairiere_<version>_amd64.deb`, puis ouvrez Clairière depuis le menu des applications.
+- **Linux** : `sudo apt install ./Clairiere-Linux-x64.deb`, puis ouvrez Clairière depuis le menu des applications.
 - **Windows** : lancez le `.exe`. Les installateurs ne sont pas encore signés : si SmartScreen affiche « Windows a protégé votre ordinateur », choisissez *Informations complémentaires* puis *Exécuter quand même*.
 - **macOS** : ouvrez le `.dmg` et glissez Clairière dans *Applications*. Au premier lancement, faites un clic droit → *Ouvrir*, ou allez dans *Réglages Système → Confidentialité et sécurité → Ouvrir quand même*. Pour tout compter, autorisez Clairière dans *Accès complet au disque* (l'application propose le lien quand des dossiers lui sont fermés).
+
+## Aperçu
+
+![La carte des dossiers en anneaux](docs/screenshots/carte.png)
+
+![Le nettoyage des caches](docs/screenshots/nettoyage.png)
+
+*Captures prises sur un dossier personnel factice.*
 
 ## Ce que fait Clairière
 

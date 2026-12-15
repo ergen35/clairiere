@@ -164,6 +164,10 @@ jobs:
         run: |
           VERSION=$(node -p "require('./package.json').version")
           TAG="v${VERSION}-build${RUN_NUMBER}"
+          # Names without the version, so that /releases/latest/download/<name> always works.
+          mv dist-release/clairiere_*_amd64.deb dist-release/Clairiere-Linux-x64.deb
+          mv dist-release/Clairiere-*-Windows-x64-Setup.exe dist-release/Clairiere-Windows-x64-Setup.exe
+          mv dist-release/Clairiere-*-macOS-x64.dmg dist-release/Clairiere-macOS-x64.dmg
           ls -l dist-release
           gh release create "$TAG" dist-release/* \
             --target "$GITHUB_SHA" \
